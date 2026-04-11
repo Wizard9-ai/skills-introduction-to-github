@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monchique Botanicals — Nature, Wellness & Adventure</title>
+<meta name="description" content="Explore nature, wellness, and adventure through walking and hiking in the Monchique hills, enjoying nature and flowers, and experiencing the Algarve's beaches and gastronomic food.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-deep: #1a2e1a;
+    --green-mid: #2d4a2d;
+    --green-soft: #4a7c4a;
+    --green-pale: #c8dbc8;
+    --cream: #f7f3ec;
+    --warm-white: #fdfaf5;
+    --earth: #8b6f47;
+    --gold: #c8a24b;
+    --text: #1a2e1a;
+    --text-muted: #5a6e5a;
+    --border: rgba(26,46,26,0.12);
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Jost', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--warm-white);
+    color: var(--text);
+    overflow-x: hidden;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--green-soft); border-radius: 3px; }
+
+  /* ── HEADER ── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 2rem;
+    height: 68px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(253,250,245,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow 0.3s;
+  }
+  header.scrolled { box-shadow: 0 2px 20px rgba(26,46,26,0.08); }
+
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--green-deep);
+    font-family: var(--font-display); font-size: 1.25rem; font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .logo-mark {
+    width: 34px; height: 34px;
+    background: var(--green-deep);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  nav { display: flex; align-items: center; gap: 2.5rem; }
+  nav a {
+    text-decoration: none; color: var(--text-muted);
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+  nav a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+    height: 1px; background: var(--green-soft);
+    transform: scaleX(0); transition: transform 0.2s; transform-origin: left;
+  }
+  nav a:hover { color: var(--green-deep); }
+  nav a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    background: var(--green-deep); color: var(--cream) !important;
+    padding: 8px 20px; border-radius: 2px;
+    font-size: 0.78rem !important; letter-spacing: 0.1em !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: var(--green-soft) !important; color: var(--cream) !important; }
+
+  /* Mobile nav */
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; background: none; border: none; padding: 4px;
+  }
+  .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--green-deep); transition: all 0.3s; }
+  .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none; position: fixed; top: 68px; left: 0; right: 0;
+    background: var(--warm-white); border-bottom: 1px solid var(--border);
+    padding: 1.5rem 2rem; z-index: 99;
+    flex-direction: column; gap: 1.2rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    text-decoration: none; color: var(--text); font-size: 1rem;
+    font-family: var(--font-display); font-size: 1.3rem;
+    border-bottom: 1px solid var(--border); padding-bottom: 1rem;
+  }
+  .mobile-menu a:last-child { border-bottom: none; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 68px;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 4rem 5rem 5rem;
+    background: var(--warm-white);
+    position: relative; z-index: 1;
+  }
+  .hero-left::before {
+    content: 'MONCHIQUE';
+    position: absolute; top: 50%; left: -2rem;
+    transform: translateY(-50%) rotate(-90deg);
+    font-size: 0.65rem; letter-spacing: 0.4em; color: var(--green-pale);
+    font-weight: 500; text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--green-soft);
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .eyebrow::before {
+    content: ''; display: block; width: 32px; height: 1px; background: var(--green-soft);
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--green-deep);
+    margin-bottom: 1.8rem;
+    letter-spacing: -0.01em;
+  }
+  .hero-title em { font-style: italic; color: var(--earth); }
+
+  .hero-desc {
+    font-size: 1rem; color: var(--text-muted);
+    line-height: 1.8; max-width: 440px;
+    margin-bottom: 2.5rem;
+  }
+
+  .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; background: var(--green-deep); color: var(--cream);
+    text-decoration: none; font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase; border-radius: 2px;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--green-soft); transform: translateY(-1px); }
+  .btn-primary svg { width: 14px; height: 14px; }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 28px; background: transparent;
+    border: 1px solid var(--green-deep); color: var(--green-deep);
+    text-decoration: none; font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase; border-radius: 2px;
+    transition: background 0.25s, color 0.25s;
+  }
+  .btn-outline:hover { background: var(--green-deep); color: var(--cream); }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    height: 100%; gap: 4px;
+  }
+  .hero-grid img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .hero-grid img:hover { transform: scale(1.03); }
+  .hero-grid .span-col { grid-column: span 2; }
+  .hero-grid .tall { grid-row: span 2; }
+
+  /* ── SECTION BASE ── */
+  section { position: relative; }
+
+  .section-label {
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--green-soft);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before {
+    content: ''; display: block; width: 24px; height: 1px; background: var(--green-soft);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+    font-weight: 300; line-height: 1.1;
+    color: var(--green-deep); letter-spacing: -0.01em;
+  }
+  .section-title em { font-style: italic; color: var(--earth); }
+
+  .section-body {
+    font-size: 1rem; color: var(--text-muted);
+    line-height: 1.85; max-width: 520px;
+    margin-top: 1.2rem;
+  }
+
+  /* ── EXPERIENCES ── */
+  #experiences {
+    background: var(--cream);
+    padding: 7rem 5rem;
+  }
+
+  .experiences-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: start; margin-top: 4rem;
+  }
+
+  .checklist {
+    list-style: none; margin-top: 1.8rem;
+    display: flex; flex-direction: column; gap: 0.75rem;
+  }
+  .checklist li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 0.95rem; color: var(--text);
+  }
+  .checklist li::before {
+    content: '✦'; color: var(--gold); font-size: 0.7rem;
+    margin-top: 5px; flex-shrink: 0;
+  }
+
+  .exp-cards { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .exp-card {
+    background: var(--warm-white);
+    border-radius: 4px; overflow: hidden;
+    border: 1px solid var(--border);
+    display: grid; grid-template-columns: 160px 1fr;
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .exp-card:hover { box-shadow: 0 8px 32px rgba(26,46,26,0.1); transform: translateY(-2px); }
+  .exp-card img { width: 100%; height: 100%; object-fit: cover; }
+  .exp-card-body { padding: 1.5rem; }
+  .exp-card-body h3 {
+    font-family: var(--font-display); font-size: 1.3rem; font-weight: 600;
+    color: var(--green-deep); margin-bottom: 0.4rem;
+  }
+  .exp-card-body p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem; }
+  .link-arrow {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--green-soft);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    transition: gap 0.2s, color 0.2s;
+  }
+  .link-arrow:hover { color: var(--green-deep); gap: 10px; }
+
+  /* ── BEACHES & GASTRONOMY ── */
+  #beaches-gastronomy {
+    padding: 7rem 5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center;
+  }
+
+  .image-mosaic {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 320px 200px;
+    gap: 8px; border-radius: 4px; overflow: hidden;
+  }
+  .image-mosaic img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .image-mosaic img:hover { transform: scale(1.04); }
+  .image-mosaic .full-width { grid-column: span 2; }
+
+  .feature-list {
+    list-style: none; margin-top: 1.8rem;
+    display: flex; flex-direction: column; gap: 1.2rem;
+  }
+  .feature-list li {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding-bottom: 1.2rem; border-bottom: 1px solid var(--border);
+  }
+  .feature-list li:last-child { border-bottom: none; }
+  .feature-icon { font-size: 1.4rem; flex-shrink: 0; line-height: 1; margin-top: 2px; }
+  .feature-list strong { display: block; color: var(--green-deep); font-weight: 600; margin-bottom: 2px; font-size: 0.95rem; }
+  .feature-list p { font-size: 0.88rem; color: var(--text-muted); margin: 0; }
+
+  /* ── PILLARS ── */
+  #nature-wellness {
+    background: var(--green-deep);
+    padding: 7rem 5rem;
+    color: var(--cream);
+  }
+
+  #nature-wellness .section-label { color: var(--green-pale); }
+  #nature-wellness .section-label::before { background: var(--green-pale); }
+  #nature-wellness .section-title { color: var(--cream); }
+  #nature-wellness .section-body { color: rgba(253,250,245,0.65); max-width: 600px; }
+
+  .pillars-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    margin-top: 4rem;
+  }
+  .pillar {
+    background: rgba(255,255,255,0.04);
+    padding: 3rem 2.5rem;
+    border: 1px solid rgba(255,255,255,0.07);
+    transition: background 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .pillar::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 2px; background: var(--gold);
+    transform: scaleX(0); transition: transform 0.4s; transform-origin: left;
+  }
+  .pillar:hover { background: rgba(255,255,255,0.07); }
+  .pillar:hover::before { transform: scaleX(1); }
+  .pillar-num {
+    font-family: var(--font-display); font-size: 4rem; font-weight: 300;
+    color: rgba(255,255,255,0.06); line-height: 1;
+    position: absolute; top: 1.5rem; right: 1.8rem;
+  }
+  .pillar-icon { font-size: 2.5rem; margin-bottom: 1.5rem; }
+  .pillar h3 {
+    font-family: var(--font-display); font-size: 1.8rem; font-weight: 300;
+    color: var(--cream); margin-bottom: 0.8rem;
+  }
+  .pillar p { font-size: 0.9rem; color: rgba(253,250,245,0.6); line-height: 1.75; }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 7rem 5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    align-items: center;
+  }
+
+  .about-image {
+    position: relative; border-radius: 4px; overflow: hidden;
+  }
+  .about-image img { width: 100%; height: 500px; object-fit: cover; display: block; }
+  .about-image-tag {
+    position: absolute; bottom: 2rem; left: 2rem;
+    background: var(--green-deep); color: var(--cream);
+    padding: 10px 18px; font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase; border-radius: 2px;
+  }
+
+  .about-text blockquote {
+    font-family: var(--font-display); font-size: 1.6rem; font-style: italic;
+    color: var(--green-deep); line-height: 1.4; margin-bottom: 1.5rem;
+    padding-left: 1.5rem; border-left: 2px solid var(--gold);
+  }
+  .about-text p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.85; margin-bottom: 1rem; }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--cream);
+    padding: 7rem 5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    align-items: start;
+  }
+
+  .contact-info p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.8; margin-top: 1.2rem; margin-bottom: 2.5rem; max-width: 380px; }
+
+  .contact-detail {
+    display: flex; flex-direction: column; gap: 1.2rem;
+    margin-top: 2rem;
+  }
+  .contact-detail-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .contact-detail-item .icon {
+    width: 36px; height: 36px;
+    background: var(--green-deep); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; flex-shrink: 0;
+  }
+  .contact-detail-item span { font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; }
+  .contact-detail-item strong { display: block; color: var(--green-deep); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 1px; }
+
+  .contact-form { background: var(--warm-white); padding: 2.5rem; border: 1px solid var(--border); border-radius: 4px; }
+  .contact-form h3 {
+    font-family: var(--font-display); font-size: 1.6rem; font-weight: 400;
+    color: var(--green-deep); margin-bottom: 1.5rem;
+  }
+
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block; font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 6px;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%; padding: 10px 14px;
+    border: 1px solid var(--border); border-radius: 2px;
+    background: var(--warm-white); color: var(--text);
+    font-family: var(--font-body); font-size: 0.9rem; font-weight: 300;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--green-soft);
+    box-shadow: 0 0 0 3px rgba(74,124,74,0.1);
+  }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-submit {
+    width: 100%; padding: 14px;
+    background: var(--green-deep); color: var(--cream);
+    border: none; border-radius: 2px; cursor: pointer;
+    font-family: var(--font-body); font-size: 0.82rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    transition: background 0.25s, transform 0.2s;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--green-soft); transform: translateY(-1px); }
+  .form-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  .form-message {
+    display: none; padding: 12px 16px; border-radius: 2px;
+    font-size: 0.88rem; margin-top: 1rem; text-align: center;
+  }
+  .form-message.success { background: #e8f4e8; color: #2d5a2d; border: 1px solid #b8d8b8; display: block; }
+  .form-message.error { background: #fceaea; color: #7a2020; border: 1px solid #f0b8b8; display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green-deep); color: var(--cream);
+    padding: 4rem 5rem 2rem;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+    padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 2rem;
+  }
+  .footer-brand { }
+  .footer-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-display); font-size: 1.2rem;
+    color: var(--cream); margin-bottom: 1rem;
+  }
+  .footer-logo-mark {
+    width: 32px; height: 32px; background: rgba(255,255,255,0.1);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+  }
+  .footer-brand p { font-size: 0.88rem; color: rgba(253,250,245,0.55); line-height: 1.7; max-width: 260px; }
+
+  .footer-col h4 {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(253,250,245,0.4);
+    margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+  .footer-col ul a {
+    text-decoration: none; color: rgba(253,250,245,0.7);
+    font-size: 0.9rem; transition: color 0.2s;
+  }
+  .footer-col ul a:hover { color: var(--cream); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem; color: rgba(253,250,245,0.35);
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { height: 50vw; min-height: 320px; }
+    .hero-left { padding: 4rem 2.5rem; }
+    .experiences-grid, #beaches-gastronomy, #about, #contact { grid-template-columns: 1fr; gap: 3rem; }
+    #beaches-gastronomy, #about, #contact { padding: 5rem 2.5rem; }
+    #experiences { padding: 5rem 2.5rem; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    #nature-wellness { padding: 5rem 2.5rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    footer { padding: 3rem 2.5rem 2rem; }
+    .exp-card { grid-template-columns: 1fr; }
+    .exp-card img { height: 160px; }
+  }
+
+  @media (max-width: 768px) {
+    nav { display: none; }
+    .hamburger { display: flex; }
+    header { padding: 0 1.5rem; }
+    .hero-left { padding: 3rem 1.5rem; }
+    #experiences, #nature-wellness { padding: 4rem 1.5rem; }
+    #beaches-gastronomy, #about, #contact { padding: 4rem 1.5rem; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    footer { padding: 3rem 1.5rem 2rem; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+    .image-mosaic { grid-template-rows: 220px 160px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="site-header">
+  <a href="#" class="logo">
+    <div class="logo-mark">🌿</div>
+    Monchique Botanicals
+  </a>
+  <nav>
+    <a href="#experiences">Experiences</a>
+    <a href="#beaches-gastronomy">Beaches & Gastronomy</a>
+    <a href="#nature-wellness">Wellness</a>
+    <a href="#about">About</a>
+    <a href="#contact" class="nav-cta">Contact Us</a>
+  </nav>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#experiences" onclick="closeMobileMenu()">Experiences</a>
+  <a href="#beaches-gastronomy" onclick="closeMobileMenu()">Beaches & Gastronomy</a>
+  <a href="#nature-wellness" onclick="closeMobileMenu()">Nature & Wellness</a>
+  <a href="#about" onclick="closeMobileMenu()">About</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Nature · Wellness · Adventure</div>
+    <h1 class="hero-title">
+      Explore<br>
+      Nature, <em>Wellness</em><br>
+      &amp; Adventure
+    </h1>
+    <p class="hero-desc">
+      Promoting a healthy, active lifestyle through walking and hiking in the Monchique hills, enjoying nature and flowers, and experiencing the Algarve's finest beaches and gastronomic culture.
+    </p>
+    <div class="btn-group">
+      <a href="#experiences" class="btn-primary">
+        Plan Your Escape
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#about" class="btn-outline">Discover More</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-grid">
+      <img src="https://cdn.b12.io/client_media/Gb01BH58/04e12554-3578-11f1-970b-0242ac110002-8M0ovN3dvhmycdkjR4H7L.jpg" alt="Hiking trail in Monchique hills" class="tall">
+      <img src="https://cdn.b12.io/client_media/Gb01BH58/04941fe3-3578-11f1-a2a9-0242ac110002-sQOshcPEAGi1JY13n1f57.jpg" alt="Algarve beach sunset">
+      <img src="https://cdn.b12.io/client_media/Gb01BH58/04aefc08-3578-11f1-ae15-0242ac110002-XTM4E3egoqoJaPbAjw0zs.jpg" alt="Wildflowers in Monchique">
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section id="experiences">
+  <div class="experiences-grid">
+    <div class="reveal">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Walks, Hikes &amp;<br><em>Nature Immersions</em></h2>
+      <p class="section-body">Experience the transformative power of walking and hiking in the Monchique hills. Immerse yourself in nature, enjoy vibrant wildflowers and botanical beauty, and discover the wellness that comes from connecting with the natural world.</p>
+      <ul class="checklist">
+        <li>Guided mountain hikes through scenic trails</li>
+        <li>Botanical flower walks and nature immersions</li>
+        <li>Wellness retreats focused on healthy living</li>
+        <li>Sunrise and sunset nature experiences</li>
+      </ul>
+    </div>
+    <div class="exp-cards reveal reveal-delay-1">
+      <div class="exp-card">
+        <img src="https://cdn.b12.io/client_media/Gb01BH58/04703806-3578-11f1-9529-0242ac110002-sbGbqJZzbdt9ZT0MIvGot.jpg" alt="Forest path experience">
+        <div class="exp-card-body">
+          <h3>Forest Path Meditation</h3>
+          <p>Connect with nature through guided walks in peaceful forest settings with morning mist and natural beauty.</p>
+          <a href="#contact" class="link-arrow">Book Now →</a>
+        </div>
+      </div>
+      <div class="exp-card">
+        <img src="https://cdn.b12.io/client_media/Gb01BH58/046f1982-3578-11f1-b8de-0242ac110002-z2fRfQ1c53KqOcy_ddV6Q.jpg" alt="Hiking viewpoint">
+        <div class="exp-card-body">
+          <h3>Summit Adventure</h3>
+          <p>Challenge yourself with scenic mountain hikes offering breathtaking views of the Monchique valley.</p>
+          <a href="#contact" class="link-arrow">Book Now →</a>
+        </div>
+      </div>
+      <div class="exp-card">
+        <img src="https://cdn.b12.io/client_media/Gb01BH58/04aefc08-3578-11f1-ae15-0242ac110002-XTM4E3egoqoJaPbAjw0zs.jpg" alt="Botanical flowers">
+        <div class="exp-card-body">
+          <h3>Botanical Garden Tour</h3>
+          <p>Explore vibrant wildflowers and rare botanical specimens in their natural Monchique habitat.</p>
+          <a href="#contact" class="link-arrow">Book Now →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEACHES & GASTRONOMY -->
+<section id="beaches-gastronomy">
+  <div class="image-mosaic reveal">
+    <img src="https://cdn.b12.io/client_media/Gb01BH58/04941fe3-3578-11f1-a2a9-0242ac110002-sQOshcPEAGi1JY13n1f57.jpg" alt="Algarve beach" class="full-width">
+    <img src="https://cdn.b12.io/client_media/Gb01BH58/047f0923-3578-11f1-aa19-0242ac110002-yRL4znwVq1szng6Y4MOPb.jpg" alt="Portuguese gastronomy">
+    <img src="https://cdn.b12.io/client_media/Gb01BH58/048085dc-3578-11f1-bb40-0242ac110002-jXs3FM-Ox0xGMxybRxkRr.jpg" alt="Monchique sunrise">
+  </div>
+  <div class="reveal reveal-delay-1">
+    <div class="section-label">Coast &amp; Cuisine</div>
+    <h2 class="section-title">Algarve's Beaches &amp;<br><em>Gastronomic Food</em></h2>
+    <p class="section-body">Complement your wellness journey with the Algarve's pristine beaches and world-class gastronomic experiences. From coastal walks along golden sands to dining on fresh local ingredients, we offer a complete sensory experience.</p>
+    <ul class="feature-list">
+      <li>
+        <div class="feature-icon">🏖️</div>
+        <div>
+          <strong>Coastal Walks</strong>
+          <p>Explore dramatic cliffs and hidden coves along the breathtaking Algarve coastline.</p>
+        </div>
+      </li>
+      <li>
+        <div class="feature-icon">🍽️</div>
+        <div>
+          <strong>Seaside Dining</strong>
+          <p>Enjoy fresh seafood and traditional Portuguese cuisine with stunning ocean views.</p>
+        </div>
+      </li>
+      <li>
+        <div class="feature-icon">🌿</div>
+        <div>
+          <strong>Local Ingredients</strong>
+          <p>Farm-to-table experiences featuring regional produce and sustainable sourcing.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section id="nature-wellness">
+  <div style="text-align:center; max-width:600px; margin:0 auto 0; padding:0 1rem;">
+    <div class="section-label reveal" style="justify-content:center;">Our Philosophy</div>
+    <h2 class="section-title reveal reveal-delay-1" style="color:var(--cream);">The Three Pillars<br>of <em style="color:var(--gold)">Wellness</em></h2>
+    <p class="section-body reveal reveal-delay-2" style="color:rgba(253,250,245,0.6); margin:1rem auto 0; text-align:center;">Our approach to a healthy, active lifestyle is built on three essential pillars that work together to inspire and engage.</p>
+  </div>
+  <div class="pillars-grid" style="margin-top:3.5rem;">
+    <div class="pillar reveal">
+      <div class="pillar-num">01</div>
+      <div class="pillar-icon">🚶‍♀️</div>
+      <h3>Movement</h3>
+      <p>Engage in active pursuits through walking and hiking that strengthen body and mind while exploring beautiful natural landscapes.</p>
+    </div>
+    <div class="pillar reveal reveal-delay-1">
+      <div class="pillar-num">02</div>
+      <div class="pillar-icon">🌿</div>
+      <h3>Nature</h3>
+      <p>Connect with the natural world, immerse yourself in botanical beauty, and discover the wellness benefits of outdoor experiences.</p>
+    </div>
+    <div class="pillar reveal reveal-delay-2">
+      <div class="pillar-num">03</div>
+      <div class="pillar-icon">🍃</div>
+      <h3>Nourishment</h3>
+      <p>Experience gastronomic excellence featuring fresh local ingredients that nourish the body and celebrate the region's culinary heritage.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-image reveal">
+    <img src="https://cdn.b12.io/client_media/Gb01BH58/048085dc-3578-11f1-bb40-0242ac110002-jXs3FM-Ox0xGMxybRxkRr.jpg" alt="Monchique landscape">
+    <div class="about-image-tag">Monchique, Algarve</div>
+  </div>
+  <div class="about-text reveal reveal-delay-1">
+    <div class="section-label">Our Story</div>
+    <h2 class="section-title">About<br><em>Monchique Botanicals</em></h2>
+    <blockquote>"True wellness comes from the integration of movement, nature connection, and nourishment."</blockquote>
+    <p>Monchique Botanicals is dedicated to inspiring visitors and encouraging engagement with nature-focused activities and offerings. Our mission is to provide transformative experiences that awaken your senses, strengthen your body, and rejuvenate your spirit.</p>
+    <p>Every experience we offer is carefully curated to showcase the natural beauty, cultural richness, and culinary excellence of the region. Whether you're seeking an active adventure, a peaceful retreat, or a gastronomic journey — we invite you to explore the magic of Monchique.</p>
+    <div style="margin-top:2rem;">
+      <a href="#contact" class="btn-primary">Start Your Journey</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info reveal">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Start Your<br><em>Monchique Journey</em></h2>
+    <p>Ready to explore nature, wellness and adventure? Get in touch with us today and we'll help plan your perfect escape in the Monchique hills and Algarve coast.</p>
+    <div class="contact-detail">
+      <div class="contact-detail-item">
+        <div class="icon">📍</div>
+        <div>
+          <strong>Location</strong>
+          <span>Monchique Hills, Algarve, Portugal</span>
+        </div>
+      </div>
+      <div class="contact-detail-item">
+        <div class="icon">✉️</div>
+        <div>
+          <strong>Email</strong>
+          <span>hello@monchiquebotanicals.com</span>
+        </div>
+      </div>
+      <div class="contact-detail-item">
+        <div class="icon">🌐</div>
+        <div>
+          <strong>Season</strong>
+          <span>Open year-round — spring & autumn are magical</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form reveal reveal-delay-1">
+    <h3>Send Us a Message</h3>
+    <form id="contact-form" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="full_name">Full Name *</label>
+          <input type="text" id="full_name" name="full_name" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" placeholder="your@email.com" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="interest">I'm interested in</label>
+        <select id="interest" name="interest">
+          <option value="">Select an experience...</option>
+          <option>Forest Path Meditation</option>
+          <option>Summit Adventure Hike</option>
+          <option>Botanical Garden Tour</option>
+          <option>Coastal Walk & Dining</option>
+          <option>Wellness Retreat</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Message *</label>
+        <textarea id="message" name="message" placeholder="Tell us about your dream nature escape..." required></textarea>
+      </div>
+      <button type="submit" class="form-submit" id="submit-btn">Send Message</button>
+      <div class="form-message" id="form-success">✓ Thank you! We'll be in touch soon to discuss your Monchique experience.</div>
+      <div class="form-message error" id="form-error" style="display:none;">Something went wrong. Please try again or email us directly.</div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="footer-logo-mark">🌿</div>
+        Monchique Botanicals
+      </div>
+      <p>Inspiring wellness through nature and adventure in the Monchique hills and Algarve coast, Portugal.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#experiences">Experiences</a></li>
+        <li><a href="#beaches-gastronomy">Beaches & Gastronomy</a></li>
+        <li><a href="#nature-wellness">Nature & Wellness</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Experiences</h4>
+      <ul>
+        <li><a href="#contact">Forest Meditation</a></li>
+        <li><a href="#contact">Summit Hikes</a></li>
+        <li><a href="#contact">Botanical Tours</a></li>
+        <li><a href="#contact">Coastal Walks</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Monchique Botanicals. All rights reserved.</p>
+    <p>Monchique, Algarve, Portugal</p>
+  </div>
+</footer>
+
+<script>
+// ── HEADER SCROLL ──
+const header = document.getElementById('site-header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// ── MOBILE MENU ──
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+function closeMobileMenu() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+}
+
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+// ── CONTACT FORM ──
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  const success = document.getElementById('form-success');
+  const error = document.getElementById('form-error');
+  const name = document.getElementById('full_name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  if (!name || !email || !message) {
+    error.textContent = 'Please fill in all required fields.';
+    error.style.display = 'block';
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    error.textContent = 'Please enter a valid email address.';
+    error.style.display = 'block';
+    return;
+  }
+
+  error.style.display = 'none';
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+
+  // Simulate submission (replace with your actual endpoint)
+  setTimeout(() => {
+    success.classList.add('success');
+    this.style.display = 'none';
+    btn.disabled = false;
+    btn.textContent = 'Send Message';
+  }, 1000);
+});
+</script>
+</body>
+</html>
